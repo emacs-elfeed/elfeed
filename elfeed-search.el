@@ -915,8 +915,8 @@ is reversed if ASCENDING is non-nil."
         ;; Force lexical bindings regardless of the current
         ;; buffer-local value. Lexical scope uses the faster
         ;; stack-ref opcode instead of the traditional varref opcode.
-        (let ((lexical-binding t)
-              (func (byte-compile (elfeed-search-compile-filter filter))))
+        (let* ((lexical-binding t)
+               (func (byte-compile (elfeed-search-compile-filter filter))))
           (elfeed-db-visit (entry feed)
             (when (funcall func entry feed count now)
               (setf (cdr tail) (list entry)

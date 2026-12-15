@@ -369,6 +369,7 @@ See `elfeed-db-save-idle'.")
     ;; `save-buffer'.
     (with-temp-file temp
       (let ((standard-output (current-buffer))
+            (float-output-format nil)
             (print-level nil)
             (print-length nil)
             (print-circle t)) ;; No cycles, but string reuse!

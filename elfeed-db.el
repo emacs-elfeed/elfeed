@@ -737,6 +737,7 @@ Deduplicate objects, delete empty feeds and unreferenced content files."
                    (cons start (1- (point)))))))))
     (with-temp-file index-temp
       (let ((standard-output (current-buffer))
+            (float-output-format nil)
             (print-level nil)
             (print-length nil)
             (print-circle t)) ;; No cycles, but string reuse!
